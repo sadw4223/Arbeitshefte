@@ -2231,5 +2231,65 @@ window.TRACKS = {
 "hs": "Shopping for a birthday party",
 "hp": "Shopping for a birthday party",
 "ms": "Englisch 5 · Workbook Shopping for a birthday party"
+},
+"dzan01": {
+"f": "DaZ",
+"n": 1,
+"k": "read",
+"ts": "Dialog im Flur",
+"p": "Dialog im Flur",
+"a": "audio/DaZ_Ankommen_Audio/01_Dialog_im_Flur.mp3",
+"h": "daz/ankommen/",
+"hs": "Ankommen",
+"hp": "Ankommen",
+"ms": "DaZ 5 · Arbeitsheft Ankommen"
+},
+"dzan02": {
+"f": "DaZ",
+"n": 2,
+"k": "read",
+"ts": "Das Abc",
+"p": "Das Abc",
+"a": "audio/DaZ_Ankommen_Audio/02_Das_Abc.mp3",
+"h": "daz/ankommen/",
+"hs": "Ankommen",
+"hp": "Ankommen",
+"ms": "DaZ 5 · Arbeitsheft Ankommen"
+},
+"dzan03": {
+"f": "DaZ",
+"n": 3,
+"k": "read",
+"ts": "Die Zahlen bis 20",
+"p": "Die Zahlen bis 20",
+"a": "audio/DaZ_Ankommen_Audio/03_Die_Zahlen_bis_20.mp3",
+"h": "daz/ankommen/",
+"hs": "Ankommen",
+"hp": "Ankommen",
+"ms": "DaZ 5 · Arbeitsheft Ankommen"
+},
+"dzan04": {
+"f": "DaZ",
+"n": 4,
+"k": "read",
+"ts": "Die Wörter im Klassenzimmer",
+"p": "Die Wörter im Klassenzimmer",
+"a": "audio/DaZ_Ankommen_Audio/04_Die_Woerter_im_Klassenzimmer.mp3",
+"h": "daz/ankommen/",
+"hs": "Ankommen",
+"hp": "Ankommen",
+"ms": "DaZ 5 · Arbeitsheft Ankommen"
+},
+"dzan05": {
+"f": "DaZ",
+"n": 5,
+"k": "read",
+"ts": "Neu in der 5b",
+"p": "Neu in der 5b",
+"a": "audio/DaZ_Ankommen_Audio/05_Neu_in_der_5b.mp3",
+"h": "daz/ankommen/",
+"hs": "Ankommen",
+"hp": "Ankommen",
+"ms": "DaZ 5 · Arbeitsheft Ankommen"
 }
 };
