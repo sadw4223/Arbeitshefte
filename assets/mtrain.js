@@ -12,7 +12,8 @@
 (function () {
   var D = JSON.parse(document.getElementById('data').textContent), L = D.labels;
   var app = document.getElementById('app');
-  var AC = '#5a7fa8', INK = '#1a1a1a', OKC = '#2e7d46', NOC = '#b3261e', NB = ' ';
+  var CS = getComputedStyle(document.body);   // Fachfarben aus site.css (Concierge-Stil, 14.12.2026): Deutsch schwarz statt Gelb
+  var AC = (CS.getPropertyValue('--ac-t') || '').trim() || '#1E6EF4', INK = '#1a1a1a', OKC = '#2e7d46', NOC = '#b3261e', NB = ' ';
 
   function R(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function one(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -842,7 +843,7 @@
 
   // ============================================================ Grundlagen der Geometrie
   // Zeichnungen exakt konstruiert wie im Heft: Punkte als ×, Anfang und Ende von Linien als ●, rechte Winkel mit Viertelkreis und Punkt.
-  var GRY = '#777', KLC = '#d9d9d9', ACL = '#e5edf5', IMGP = '../../assets/img/';
+  var GRY = '#777', KLC = '#d9d9d9', ACL = (CS.getPropertyValue('--ac-bg') || '').trim() || '#D1E3F6', IMGP = '../../assets/img/';
   function f1(v) { return Math.round(v * 10) / 10; }
   function sv(w, h, inner, cls, id) { return '<svg class="gsv ' + (cls || '') + '"' + (id ? ' id="' + id + '"' : '') + ' viewBox="0 0 ' + w + ' ' + h + '">' + inner + '</svg>'; }
   function ln(x1, y1, x2, y2, c, sw, dash) {
@@ -1837,7 +1838,7 @@
   // Schreibweise wie im Heft: 3 € 50 ct (Kommaschreibweise 3,50 € nur lesen), mm, cm, m, km; g, kg, t; s, min, h, Tage.
   var GCU = '#c98a5a', GAU = '#dcb95e', GAG = '#c9c9c9', GRC = '#d0453a', GOR = '#d08a2e';
   var GCOIN = { 1: [16.25, 'cu'], 2: [18.75, 'cu'], 5: [21.25, 'cu'], 10: [19.75, 'au'], 20: [22.25, 'au'], 50: [24.25, 'au'], 100: [23.25, 'e1'], 200: [25.75, 'e2'] };
-  var GNOTE = { 500: '#c9ccd0', 1000: '#e9b0a8', 2000: '#a9c0e0', 5000: '#f2c08a' };
+  var GNOTE = { 500: '#c9ccd0', 1000: '#e9b0a8', 2000: '#98bdfa', 5000: '#f2c08a' };
   function gEuro(ct) { var e = Math.floor(ct / 100), c = ct % 100; return e && c ? e + NB + '€ ' + c + NB + 'ct' : (e ? e + NB + '€' : c + NB + 'ct'); }
   function gKomma(ct) { var c = ct % 100; return Math.floor(ct / 100) + ',' + (c < 10 ? '0' : '') + c + NB + '€'; }
   function gCoin(v, cx, cy, k) {   // echtes Bild der Münze, Durchmesser im richtigen Verhältnis
@@ -2932,7 +2933,7 @@
   // ============================================================ Brüche (6. Schuljahr): erkennen, darstellen, Zahlenstrahl, Bruchteile, Erweitern, Kürzen
   // Schreibweise wie im Heft: Bruch mit Bruchstrich; Nenner bis 12, beim Erweitern bis 24; Erweiterungs- und Kürzungszahlen 2 bis 5;
   // gekürzt wird nur mit vorgegebener Zahl. Färben: Teile antippen (kind 'paint').
-  var BFILL = '#a7c0de';
+  var BFILL = '#96bbfa';
   function FR(z, n, cls) { return '<span class="bru' + (cls ? ' ' + cls : '') + '"><span>' + z + '</span><span>' + n + '</span></span>'; }
   function FX(z, n, show) {
     return '<span class="brx">' + (show === 'z' ? '<span class="brg">' + z + '</span>' : nin(z)) + '<span class="brl"></span>' +
@@ -3516,7 +3517,7 @@
 
   // ============================================================ Rechnen mit Brüchen (6. Schuljahr): addieren, subtrahieren, gemeinsamer Nenner, mal und geteilt durch eine Zahl, Bruchteil von einem Bruch
   // Zahlenräume wie im Heft: Nenner bis 12 (bei Bruch mal Bruch bis 24), Ergebnisse höchstens 1, nicht kürzen (das Ergebnis wird so eingetragen, wie es entsteht).
-  var RB2 = '#f2c48d', RBD = '#4f74a0';
+  var RB2 = '#f2c48d', RBD = '#1b65df';
   function rbFill(i, a, b) { return i < a ? BFILL : (i < a + b ? RB2 : '#fff'); }
   function rbX(cx, cy, s) { return '<path d="M' + f1(cx - s) + ' ' + f1(cy - s) + ' L' + f1(cx + s) + ' ' + f1(cy + s) + ' M' + f1(cx + s) + ' ' + f1(cy - s) + ' L' + f1(cx - s) + ' ' + f1(cy + s) + '" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>'; }
   function rbPie(n, a, b, cross, mw) {
@@ -3748,7 +3749,7 @@
 
   // ============================================================ Grundlagen der Geometrie II (6. Schuljahr): Kreis, Winkel, Winkelarten, Winkel messen und zeichnen, Achsen- und Punktsymmetrie
   // Wie im Heft: Punkte als ×, Winkel mit Bogen und griechischem Buchstaben, rechte Winkel mit Viertelkreis und Punkt; Geodreieck vereinfacht (außen 0° rechts, innen 0° links).
-  var G2DF = '#eaf1f8', G2DL = '#7f9bbb';
+  var G2DF = '#e7f0fe', G2DL = '#508ef6';
   function g2P(S, a, r) { return [S[0] + r * Math.cos(a * Math.PI / 180), S[1] - r * Math.sin(a * Math.PI / 180)]; }
   function g2Arc(S, a1, a2, r, c, sw) {
     var d = ((a2 - a1) % 360 + 360) % 360, p1 = g2P(S, a1, r), p2 = g2P(S, a2, r);
@@ -4046,7 +4047,7 @@
 
   // ============================================================ Körper und ihre Eigenschaften (6. Schuljahr): Körper, Ecken/Kanten/Flächen, Würfel und Quader, Netze, Schrägbilder, Oberfläche, Volumen
   // Wie im Heft: Schrägbild mit Kanten nach hinten unter 45° und halber Länge, verdeckte Kanten gestrichelt.
-  var KPF = '#cddcec', KPT = '#e9f0f8', KPS = '#adc5de', KPH = '#f3c96b', KPD = '12 9';
+  var KPF = '#c3d9fc', KPT = '#e6effe', KPS = '#9bbffa', KPH = '#f3c96b', KPD = '12 9';
   function kpP(o, x, y, z) { return [o[0] + x + z / 2, o[1] - y - z / 2]; }
   function kpPg(pts, fill, c, sw) { return '<polygon points="' + pts.map(function (p) { return f1(p[0]) + ',' + f1(p[1]); }).join(' ') + '" fill="' + fill + '" stroke="' + (c || 'none') + '" stroke-width="' + (sw || 0) + '" stroke-linejoin="round"/>'; }
   function kpQuader(o, a, b, c, opt) {   // a nach rechts, b nach hinten, c nach oben; o = vorne unten links
@@ -4119,7 +4120,7 @@
     return kpCubes([W / 2 - w / 2, H / 2 + h / 2], cells, u);
   }
   function kpGridQ(o, a, b, c, u) {   // Quader aus a × b × c Würfeln (nur sichtbare Seiten mit Gitter)
-    var s = kpQuader(o, a * u, b * u, c * u, { hid: false, sw: 4 }).s, g = '#4a6a90', i, p, q;
+    var s = kpQuader(o, a * u, b * u, c * u, { hid: false, sw: 4 }).s, g = '#195ccc', i, p, q;
     for (i = 1; i < a; i++) { p = kpP(o, i * u, 0, 0); q = kpP(o, i * u, c * u, 0); s += ln(p[0], p[1], q[0], q[1], g, 2); p = kpP(o, i * u, c * u, b * u); s += ln(q[0], q[1], p[0], p[1], g, 2); }
     for (i = 1; i < c; i++) { p = kpP(o, 0, i * u, 0); q = kpP(o, a * u, i * u, 0); s += ln(p[0], p[1], q[0], q[1], g, 2); p = kpP(o, a * u, i * u, b * u); s += ln(q[0], q[1], p[0], p[1], g, 2); }
     for (i = 1; i < b; i++) { p = kpP(o, 0, c * u, i * u); q = kpP(o, a * u, c * u, i * u); s += ln(p[0], p[1], q[0], q[1], g, 2); p = kpP(o, a * u, 0, i * u); s += ln(q[0], q[1], p[0], p[1], g, 2); }
@@ -4343,7 +4344,7 @@
 
   function kpKaro(x0, y0, nx, ny, c) {
     var p = ''; for (var i = 0; i <= nx; i++) p += 'M' + (x0 + i * c) + ' ' + y0 + 'v' + ny * c; for (var j = 0; j <= ny; j++) p += 'M' + x0 + ' ' + (y0 + j * c) + 'h' + nx * c;
-    return '<rect x="' + x0 + '" y="' + y0 + '" width="' + nx * c + '" height="' + ny * c + '" fill="#fff"/><path d="' + p + '" stroke="#c9d6e4" stroke-width="1.5" fill="none"/>';
+    return '<rect x="' + x0 + '" y="' + y0 + '" width="' + nx * c + '" height="' + ny * c + '" fill="#fff"/><path d="' + p + '" stroke="#b7d1fb" stroke-width="1.5" fill="none"/>';
   }
   function kpSB(o, a, t, nodash, col) {   // Schrägbild Würfel: Kante a (px), Tiefe t (px)
     col = col || INK;

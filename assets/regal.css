@@ -1,15 +1,15 @@
 /* Bücherregal – Holzregal wie im alten iBooks (Nische mit Seitenwänden, Rückwand mit Maserung), Lerncampus unten */
 :root {
   --ink: #3f2810;
-  --de: #b97a74; --de-d: #9c4f47;
-  --ma: #6f8fba; --ma-d: #47699a;
-  --en: #bd9a3c; --en-d: #85661a;
+  --de: #FFCC00; --de-d: #FFCC00;   /* Deutsch gelb (Concierge, 14.12.2026); Schrift darauf schwarz: --fct/--fco */
+  --ma: #1E6EF4; --ma-d: #1756be;
+  --en: #DB3338; --en-d: #ab282c;
   --lc1: #2e7fe0; --lc2: #f2852b;
   --fc: var(--de); --fcd: var(--de-d);
   --side: 26px;                       /* Seitenwand der Nische */
   --wood: url(wood.jpg) 0 0 / 500px 500px;
 }
-.f-de { --fc: var(--de); --fcd: var(--de-d); }
+.f-de { --fc: var(--de); --fcd: var(--de-d); --fct: #1a1a1a; --fco: #1a1a1a; }
 .f-ma { --fc: var(--ma); --fcd: var(--ma-d); }
 .f-en { --fc: var(--en); --fcd: var(--en-d); }
 * { box-sizing: border-box; }
@@ -180,11 +180,11 @@ main.wood { flex: 1; width: 100%; padding: 0 0 10px; }
   box-shadow: 0 12px 30px rgba(60, 30, 0, .38), inset 0 1px 0 #fff;
 }
 .cover img { display: block; width: 100%; height: auto; box-shadow: 0 1px 1px rgba(0, 0, 0, .25), 4px 6px 12px rgba(40, 20, 0, .4); }
-.kind { margin: 2px 0 4px; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--fcd); }
+.kind { margin: 2px 0 4px; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--fct, var(--fcd)); }
 .info h2 { margin: 0 0 18px; font-size: 30px; line-height: 1.15; hyphens: auto; -webkit-hyphens: auto; }
 .open {
   display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
-  font-size: 22px; font-weight: 800; color: #fff; background: var(--fcd);
+  font-size: 22px; font-weight: 800; color: var(--fco, #fff); background: var(--fcd);
   padding: 14px 24px 14px 18px; border-radius: 12px; border: 1px solid rgba(0, 0, 0, .25);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 5px rgba(0, 0, 0, .3);
 }

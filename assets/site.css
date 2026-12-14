@@ -604,3 +604,144 @@ td.in.cur, td.fr.cur { box-shadow: inset 0 0 0 4px var(--ac-bg); outline: 4px so
 @media (max-width: 560px) { .g2st { font-size: 24px; } }
 .ch .g2lw { font-size: .9em; }
 @media (max-width: 520px) { .ch .g2lw { font-size: .75em; } }
+
+/* ===================================================================
+   Concierge-Stil (14.12.2026) – letzte Schicht über allem oben.
+   Quelle: Skripte › Website › Probe Concierge-Stil › concierge.css (bei Änderungen beide gleich halten).
+   - grauer Grund wie in Concierge, weiße Karten mit runden Ecken, keine schwarzen Rahmen, Knöpfe als Kapseln
+   - Fachfarben wie Concierge: Mathe blau, Deutsch gelb, Englisch rot
+   - Lesbarkeit: Gelb nur als Fläche und Linie. Schrift und Symbole in Fachfarbe sind in Deutsch schwarz
+     (Gelb hat auf Weiß nur 1,5 : 1). Auf gelben Knöpfen steht schwarze Schrift.
+   =================================================================== */
+:root {
+  --bg: #f2f2f7;            /* Grund (iOS „grouped background“) */
+  --card: #ffffff;
+  --fill: rgba(118, 118, 128, .12);   /* graue Kapsel (Zweitknopf) */
+  --fill2: rgba(118, 118, 128, .18);
+  --sep: #e5e5ea;
+  --label2: #6e6e73;
+  --r-s: 12px; --r-m: 18px; --r-l: 22px; --r-xl: 28px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 2px 10px rgba(0, 0, 0, .05);
+  --ok: #1f8a3c;  --ok-bg: #dcf3e2;
+  --no: #d0182b;  --no-bg: #fde3e2;
+  --tip: #b07800; --tip-bg: #fff3d1;
+  /* Fachfarben: Fläche (fl), helle Fläche (bg), helle Silbe (syl), Schrift/Symbole (t), Schrift auf der Fläche (on) */
+  --de-fl: #FFCC00; --de-bg: #FFF3C2; --de-syl: #FFE06B; --de-t: #1a1a1a; --de-on: #1a1a1a;
+  --en-fl: #DB3338; --en-bg: #F6D3D4; --en-syl: #EE8A8D; --en-t: #DB3338; --en-on: #ffffff;
+  --ma-fl: #1E6EF4; --ma-bg: #D1E3F6; --ma-syl: #8FB4F7; --ma-t: #1E6EF4; --ma-on: #ffffff;
+  --de-bd: var(--de-fl); --en-bd: var(--en-fl); --ma-bd: var(--ma-fl);
+  --ac: var(--de-fl); --ac-bg: var(--de-bg); --ac-syl: var(--de-syl); --ac-t: var(--de-t); --on-ac: var(--de-on);
+}
+body, body.f-de { --ac: var(--de-fl); --ac-bg: var(--de-bg); --ac-syl: var(--de-syl); --ac-t: var(--de-t); --on-ac: var(--de-on); }
+body.f-en { --ac: var(--en-fl); --ac-bg: var(--en-bg); --ac-syl: var(--en-syl); --ac-t: var(--en-t); --on-ac: var(--en-on); }
+body.f-ma { --ac: var(--ma-fl); --ac-bg: var(--ma-bg); --ac-syl: var(--ma-syl); --ac-t: var(--ma-t); --on-ac: var(--ma-on); }
+
+body { background: var(--bg); }
+.page { padding-top: 28px; }
+
+/* ---------- Kopf ---------- */
+header { border-bottom: 0; padding-bottom: 0; margin-bottom: 22px; }
+.school { font-size: 13px; letter-spacing: .14em; }
+h1 { font-size: 34px; font-weight: 700; letter-spacing: -.01em; }
+.logo { width: 64px; height: 64px; }
+
+/* ---------- Rahmen: kein Kasten mehr, die Karten tragen ---------- */
+.player { border: 0; background: none; padding: 0; }
+.trk {
+  display: inline-flex; gap: 8px; font-size: 17px; font-weight: 600;
+  background: var(--ac-bg); color: #1a1a1a; border-radius: 999px; padding: 5px 14px 5px 10px;
+}
+.player .ttl { font-size: 32px; font-weight: 700; margin: 12px 0 14px; letter-spacing: -.01em; }
+.task { font-size: 21px; margin: 0 0 20px; color: #1a1a1a; }
+.task .ic { color: var(--label2); }
+.ekh { column-gap: 14px; margin: 0 0 16px; }
+.ekh .ttl { font-size: 28px; }
+
+/* ---------- Schrift und Symbole in Fachfarbe (Deutsch: schwarz, sonst Gelb auf Gelb) ---------- */
+.trk .ic, .vlb .ic, .hint .ic, .item .ic, .note .ic, .solt .ic,
+.rnum .nx, .cmq.set, .swf td.b, .zdiv, .eqc .nx, .qb.set, .sgr tr.ue td, .sgr tr.rs td,
+.kgr td.ac, .kgr tr.obr td, .pv, .zz, .rch.c1 .ch .pv { color: var(--ac-t); }
+.trk .ic { width: 22px; height: 22px; }
+
+/* ---------- Karten (zeigen etwas, man tippt sie nicht an) ---------- */
+.row, .card, .rlw, .vplayer .stage, .scap, .text, .q, .gbank, .msg, .mini {
+  border: 0; border-radius: var(--r-l); background: var(--card); box-shadow: var(--shadow);
+}
+.vplayer .stage { overflow: hidden; }
+.mini { border-left: 0; }
+.cnt { font-size: 16px; color: var(--label2); font-weight: 500; }
+.rq { font-size: 24px; }
+
+/* ---------- Antwortknöpfe: helle Fachfläche, runde Ecken ---------- */
+.ch, .cat, .os.f, .pkb, .vch {
+  border: 0; border-radius: var(--r-l); background: var(--ac-bg); color: #1a1a1a;
+  box-shadow: none; transition: transform .08s ease, filter .15s ease; -webkit-tap-highlight-color: transparent;
+}
+.ch:active, .cat:active, .pkb:active, .vch:active { transform: scale(.97); filter: brightness(.96); }
+.os { border-radius: var(--r-m); }
+.pkb.on { background: var(--ac); color: var(--on-ac); }
+.ok  { border: 0 !important; background: var(--ok-bg) !important; box-shadow: inset 0 0 0 3px var(--ok) !important; }
+.no  { border: 0 !important; background: var(--no-bg) !important; box-shadow: inset 0 0 0 3px var(--no) !important; }
+.tok.ok, .tok.no { box-shadow: none !important; }
+.rch .ch.rc.ok { outline: 0; }
+
+/* ---------- Rückmeldung, Tipp ---------- */
+.fbx { border: 0; border-radius: var(--r-m); padding: 14px 16px; }
+.done { border: 0; border-radius: var(--r-l); }
+.tipb {
+  border: 0; border-radius: 999px; background: var(--fill); font-size: 17px; font-weight: 600; min-height: 44px; padding: 4px 16px 4px 12px;
+}
+.tipb .ic { color: var(--tip); width: 24px; height: 24px; }
+.tipb.on { background: var(--tip-bg); }
+.tipx { border: 0; border-radius: var(--r-m); background: var(--tip-bg); padding: 12px 16px; }
+.tipx .ic { color: var(--tip); }
+
+/* ---------- Knöpfe: Kapseln ---------- */
+.btn, .back {
+  border: 0; border-radius: 999px; background: var(--fill); font-weight: 600; padding-left: 20px; padding-right: 20px;
+}
+.btn:active, .back:active { background: var(--fill2); }
+.btn.pri, .btn.on, .play, .kp.kok { background: var(--ac); color: var(--on-ac); }
+.btn.pri .ic, .btn.on .ic, .play .ic { color: var(--on-ac); }
+.btn.pri:active, .play:active { filter: brightness(.92); }
+.play, .nxt { border-radius: 999px; }
+.btn[disabled] { opacity: .35; }
+.endb .btn { border-radius: 999px; }
+
+/* Keine Silbenschrift in Knöpfen: ganzes Wort in der Schriftfarbe des Knopfs */
+button .w > span, .btn .w > span, .play .w > span, .back .w > span { color: inherit !important; }
+
+/* Erklärung: Fortschritt als Kapselreihe */
+.segs { gap: 6px; margin: 16px 2px; }
+.seg { height: 8px; border: 0; border-radius: 999px; background: var(--fill2); }
+.seg.sgd { background: var(--ac); border: 0; }
+.seg.sgc { background: var(--ac); opacity: .55; border: 0; }
+.scap { padding: 16px 20px; }
+.snav .sbk, .snav .snx { border-radius: 999px; }
+
+/* ---------- Eingabe ---------- */
+.gap { border-radius: 8px; }
+.nin { border-radius: var(--r-s); }
+.nin.cur { box-shadow: 0 0 0 4px var(--ac-bg); border-color: var(--ac); }
+.kp { border: 0; border-radius: var(--r-m); background: var(--card); box-shadow: var(--shadow); }
+.kp:active { background: var(--ac-bg); }
+.kp.kok { box-shadow: none; }
+
+/* ---------- Ziehen, Zuordnen, Verbinden: Ausgewähltes bekommt Ring UND helle Fläche (Gelb allein wäre zu blass) ---------- */
+.mi { border: 0; border-radius: var(--r-m); background: var(--card); box-shadow: var(--shadow); }
+.mi.sel, .scd.sel { border: 0; background: var(--ac-bg); box-shadow: 0 0 0 3px var(--ac); }
+.scd { border: 0; border-radius: var(--r-s); background: var(--card); box-shadow: var(--shadow); }
+.sbin, .gtray { border-radius: var(--r-l); }
+.bin { border: 0; border-radius: var(--r-m); background: var(--card); }
+.gtray.iok, .gtray.ino, .brpw.iok, .brpw.ino { border-radius: var(--r-l); }
+.mdot { border-color: var(--ac); }
+
+/* Tabellenköpfe: Fachfläche, Linien bleiben fachlich (Stellenwerttafel usw.) */
+.swf th, .stt th { background: var(--ac-bg); }
+
+/* Vokabeln */
+.vch { min-height: 120px; }
+.vcol { border-radius: var(--r-s); border-width: 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+
+/* Deutsch: angetipptes Wort in der hellen Fachfarbe statt im alten Rosa */
+.m-gk { --mcb: var(--ac-bg); }
