@@ -745,3 +745,21 @@ button .w > span, .btn .w > span, .play .w > span, .back .w > span { color: inhe
 
 /* Deutsch: angetipptes Wort in der hellen Fachfarbe statt im alten Rosa */
 .m-gk { --mcb: var(--ac-bg); }
+
+/* ---------- Bedienelemente in Standardgröße wie bei Apple (Dennis 14.12.2026: „extrem klobig“) ----------
+   Knöpfe 44 px hoch, Hauptknopf 50 px, Schrift 17 px halbfett, Symbole 20–22 px. Antwortkarten bleiben groß (Inhalt). */
+.btn, .back, .tipb, .vlb, .vbig, .mini .btn {
+  min-height: 44px; padding: 0 16px; font-size: 17px; font-weight: 600; gap: 6px; line-height: 1.2;
+}
+.btn .ic, .back .ic, .back svg, .tipb .ic, .vlb .ic { width: 20px; height: 20px; }
+.play, .nxt, .gok, .snav .sbk, .snav .snx, .ekr .snx, .endb .btn {
+  min-height: 50px; padding: 0 20px; font-size: 17px; font-weight: 600; gap: 8px; line-height: 1.2;
+}
+.play .ic, .nxt .ic, .gok .ic, .snav .sbk .ic, .snav .snx .ic, .ekr .sbk .ic, .endb .btn .ic { width: 22px; height: 22px; }
+.snav { grid-template-columns: auto 1fr; gap: 10px; }
+.snav .sbk { padding: 0 18px; }
+.kp { min-height: 52px; font-size: 26px; }
+.kp .ic { width: 26px; height: 26px; }
+.kp.kok { font-size: 17px; }
+.kp.kok .ic { width: 26px; height: 26px; }
+.tipb .ic { width: 20px; height: 20px; }
