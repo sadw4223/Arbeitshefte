@@ -3624,6 +3624,18 @@ window.TRACKS = {
 "hp": "Zwei Jahre in Lauterbach",
 "ms": "DaZ 5 · Arbeitsheft Zwei Jahre in Lauterbach"
 },
+"dzzj03": {
+"f": "DaZ",
+"n": 3,
+"k": "read",
+"ts": "Hören wie in der Prüfung",
+"p": "Hören wie in der Prüfung",
+"a": "audio/DaZ_Zwei_Jahre_in_Lauterbach_Audio/03_Hoeren_wie_in_der_Pruefung.mp3",
+"h": "daz/zwei-jahre-in-lauterbach/",
+"hs": "Zwei Jahre in Lauterbach",
+"hp": "Zwei Jahre in Lauterbach",
+"ms": "DaZ 5 · Arbeitsheft Zwei Jahre in Lauterbach"
+},
 "dzzj04": {
 "f": "DaZ",
 "n": 4,

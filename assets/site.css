@@ -763,3 +763,5 @@ button .w > span, .btn .w > span, .play .w > span, .back .w > span { color: inhe
 .kp.kok { font-size: 17px; }
 .kp.kok .ic { width: 26px; height: 26px; }
 .tipb .ic { width: 20px; height: 20px; }
+/* Verbinden auf schmalen Bildschirmen: lange Wörter trennen statt abschneiden (16.12.2026) */
+@media (max-width: 640px) { .mtc.eq { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 40px; } .mtc.eq .mi { font-size: 20px; } .mtc.eq .mic { min-width: 0; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; } }
