@@ -693,8 +693,8 @@ h1 { font-size: 34px; font-weight: 700; letter-spacing: -.01em; }
 }
 .tipb .ic { color: var(--tip); width: 24px; height: 24px; }
 .tipb.on { background: var(--tip-bg); }
-.tipx { border: 0; border-radius: var(--r-m); background: var(--tip-bg); padding: 12px 16px; }
-.tipx .ic { color: var(--tip); }
+.tipx { border: 0; border-radius: var(--r-m); background: var(--tip-bg); padding: 12px 16px; align-items: center; }   /* Glühbirne immer auf halber Höhe, auch bei mehreren Zeilen (17.12.2026) */
+.tipx .ic { color: var(--tip); position: relative; top: -1px; }
 
 /* ---------- Knöpfe: Kapseln ---------- */
 .btn, .back {
