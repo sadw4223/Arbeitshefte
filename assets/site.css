@@ -626,7 +626,7 @@ td.in.cur, td.fr.cur { box-shadow: inset 0 0 0 4px var(--ac-bg); outline: 4px so
   --no: #d0182b;  --no-bg: #fde3e2;
   --tip: #b07800; --tip-bg: #fff3d1;
   /* Fachfarben: Fläche (fl), helle Fläche (bg), helle Silbe (syl), Schrift/Symbole (t), Schrift auf der Fläche (on) */
-  --de-fl: #FFCC00; --de-bg: #FFF3C2; --de-syl: #FFE06B; --de-t: #1a1a1a; --de-on: #1a1a1a;
+  --de-fl: #DFA000; --de-bg: #FDF1C9; --de-syl: #EFCB6C; --de-t: #A87400; --de-on: #ffffff;   /* 17.12.2026 (Dennis): auf jeder Farbfläche weiße Schrift, auch auf Gelb */
   --en-fl: #DB3338; --en-bg: #F6D3D4; --en-syl: #EE8A8D; --en-t: #DB3338; --en-on: #ffffff;
   --ma-fl: #1E6EF4; --ma-bg: #D1E3F6; --ma-syl: #8FB4F7; --ma-t: #1E6EF4; --ma-on: #ffffff;
   --de-bd: var(--de-fl); --en-bd: var(--en-fl); --ma-bd: var(--ma-fl);

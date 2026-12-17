@@ -1,7 +1,7 @@
 /* Bücherregal – Holzregal wie im alten iBooks (Nische mit Seitenwänden, Rückwand mit Maserung), Lerncampus unten */
 :root {
   --ink: #3f2810;
-  --de: #FFCC00; --de-d: #FFCC00;   /* Deutsch gelb (Concierge, 14.12.2026); Schrift darauf schwarz: --fct/--fco */
+  --de: #DFA000; --de-d: #DFA000;   /* Deutsch goldgelb (17.12.2026), Schrift darauf weiß */
   --ma: #1E6EF4; --ma-d: #1756be;
   --en: #DB3338; --en-d: #ab282c;
   --lc1: #2e7fe0; --lc2: #f2852b;
@@ -9,7 +9,7 @@
   --side: 26px;                       /* Seitenwand der Nische */
   --wood: url(wood.jpg) 0 0 / 500px 500px;
 }
-.f-de { --fc: var(--de); --fcd: var(--de-d); --fct: #1a1a1a; --fco: #fff; }
+.f-de { --fc: var(--de); --fcd: var(--de-d); --fct: #A87400; --fco: #fff; }
 .f-ma { --fc: var(--ma); --fcd: var(--ma-d); }
 .f-en { --fc: var(--en); --fcd: var(--en-d); }
 * { box-sizing: border-box; }
