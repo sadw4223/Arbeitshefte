@@ -19,6 +19,10 @@
 
   var nn = (t.n < 10 ? '0' : '') + t.n;
   document.body.className = t.f === 'Englisch' ? 'f-en' : (t.f === 'Mathematik' ? 'f-ma' : 'f-de');
+  if (t.f === 'DaZ') {   // DaZ: Orange wie in den Heften
+    var st = document.body.style;
+    st.setProperty('--ac', '#F08A2C'); st.setProperty('--ac-bg', '#FFE6CF'); st.setProperty('--ac-syl', '#FFC58F');
+  }
   document.title = t.hp + ' · ' + nn + ' ' + t.p;
   var hd = document.querySelector('header h1');
   if (hd) hd.innerHTML = t.hs;
