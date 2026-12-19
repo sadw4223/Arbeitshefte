@@ -6,6 +6,24 @@
   var els = [].slice.call(document.querySelectorAll('.stg .el'));
   var nx = document.getElementById('nx'), bk = document.getElementById('bk'), cp = document.getElementById('cp'), sg = document.getElementById('sg');
   var k = 0;
+  // Safari malt beim Ausblenden einer Ebene nur den Umriss der Schrift neu, nicht den dicken gelben Rand der Markierung:
+  // Dann blieben gelbe Reste über und unter dem Satz stehen (Dennis, 19.12.2026). Darum bekommt jede Ebene eine unsichtbare
+  // Fläche über die ganze Zeichnung (so wird immer alles neu gemalt), und nach jedem Schritt wird die Zeichnung einmal frisch gemalt.
+  var stg = document.querySelector('.stg'), vb = (stg.getAttribute('viewBox') || '0 0 800 450').split(/[\s,]+/), rp = null;
+  els.forEach(function (e) {
+    if (e.classList.contains('ulx')) return;      // dort muss die Linie das erste Kind bleiben (drawUl)
+    var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    r.setAttribute('x', vb[0]); r.setAttribute('y', vb[1]); r.setAttribute('width', vb[2]); r.setAttribute('height', vb[3]);
+    r.setAttribute('fill', '#fff'); r.setAttribute('fill-opacity', '0'); r.setAttribute('pointer-events', 'none'); r.setAttribute('aria-hidden', 'true');
+    e.appendChild(r);
+  });
+  function neuMalen() {
+    clearTimeout(rp);
+    rp = setTimeout(function () {
+      stg.style.transform = 'translateZ(0)'; void stg.getBoundingClientRect();
+      requestAnimationFrame(function () { stg.style.transform = ''; });
+    }, 520);                                         // nach dem Überblenden (.45 s in site.css)
+  }
   for (var i = 0; i < N; i++) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'seg'; b.setAttribute('aria-label', 'Schritt ' + (i + 1));
     (function (j) { b.onclick = function () { show(j); }; })(i);
@@ -20,6 +38,7 @@
     cp.innerHTML = S[k];   // Text in Silbenschrift (vorbereitet in mathe.py)
     bk.disabled = k === 0;
     nx.innerHTML = (k === N - 1 ? L.icAgain + '<span>' + L.again : L.icNext + '<span>' + L.next) + '</span>';
+    neuMalen();
   }
   // Textfeld so hoch wie der längste Schritt: dann verschiebt sich beim Weiterklicken nichts
   function fitCap() {
